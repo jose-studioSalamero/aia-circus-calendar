@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Document ready, starting calendar initialization...');
 
-  // Function to wait for FullCalendar to load
   function waitForFullCalendar() {
     if (typeof FullCalendar !== 'undefined') {
       console.log('FullCalendar is available, initializing calendar...');
@@ -12,7 +11,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Debounce function for performance
   function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
@@ -28,6 +26,11 @@ document.addEventListener('DOMContentLoaded', function() {
   function initializeCalendar() {
     var calendarLocale = 'en';
     var calendarInstance = null;
+
+    // 🔧 CHANGED: detect if we're embedded in an iframe.
+    // window.self !== window.top works even cross-origin (reference check only).
+    var isEmbedded = window.self !== window.top;
+    console.log('Calendar running embedded in iframe:', isEmbedded);
 
     function normalizeLocale(locale) {
       if (!locale) return 'en';
@@ -68,7 +71,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }, 100);
     }
 
-    // Enhanced locale detection
     function detectLocale() {
       const currentPath = window.location.pathname;
       let detectedLocale = 'en';
@@ -86,7 +88,6 @@ document.addEventListener('DOMContentLoaded', function() {
       return normalizeLocale(detectedLocale);
     }
 
-    // Function to translate view selector buttons
     function translateViewButtons() {
       const currentPath = window.location.pathname;
       let locale = detectLocale();
@@ -135,7 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    // Collect events from your CMS (if any)
     var myEvents = [];
 
     if (typeof $ !== 'undefined') {
@@ -159,116 +159,59 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     }
 
-    // Event mapping with new Event IDs
     var eventMapping = {
-      '2026-12-22': {
-        '18:30': '2004855135680',
-        '20:30': '2004877104389'
-      },
-      '2026-12-24': {
-        '14:30': '2004855330262',
-        '16:30': '2004877133476',
-        '18:30': '2004877135482',
-        '20:30': '2004877136485'
-      },
-      '2026-12-25': {
-        '14:30': '2004877151530',
-        '16:30': '2004877153536',
-        '18:30': '2004877155542',
-        '20:30': '2004877156545'
-      },
-      '2026-12-26': {
-        '14:30': '2004877183626',
-        '16:30': '2004877179614',
-        '18:30': '2004877180617',
-        '20:30': '2004877182623'
-      },
-      '2026-12-27': {
-        '14:30': '2004877195662',
-        '16:30': '2004877198671',
-        '18:30': '2004877201680'
-      },
-      '2026-12-31': {
-        '14:30': '2004877220737',
-        '16:30': '2004877221740',
-        '18:30': '2004877223746',
-        '20:30': '2004877224749'
-      },
-      '2027-01-01': {
-        '14:30': '2004877225752',
-        '16:30': '2004877226755',
-        '18:30': '2004877227758'
-      },
-      '2027-01-05': {
-        '18:30': '2004877132473'
-      },
-      '2027-01-06': {
-        '18:30': '2004877147518'
-      },
-      '2027-01-07': {
-        '16:30': '2004877171590',
-        '18:30': '2004877154539'
-      },
-      '2027-01-12': {
-        '16:30': '2004877187638',
-        '18:30': '2004877181620'
-      },
-      '2027-01-13': {
-        '16:30': '2004877193656',
-        '18:30': '2004877199674'
-      },
-      '2027-01-14': {
-        '16:30': '2004877216725',
-        '18:30': '2004877215722'
-      },
-      '2027-02-02': {
-        '18:30': '2004877419331'
-      },
-      '2027-02-03': {
-        '18:30': '2004877421337'
-      },
-      '2027-02-04': {
-        '16:30': '2004877423343',
-        '18:30': '2004877425349'
-      },
-      '2027-02-06': {
-        '14:30': '2004877429361',
-        '16:30': '2004877431367',
-        '18:30': '2004877433373'
-      },
-      '2027-02-07': {
-        '14:30': '2004877434376',
-        '16:30': '2004877443403',
-        '18:30': '2004877438388'
-      },
-      '2027-02-08': {
-        '14:30': '2004877463463',
-        '16:30': '2004877465469',
-        '18:30': '2004877467475'
-      },
-      '2027-02-09': {
-        '14:30': '2004877468478',
-        '16:30': '2004877469481',
-        '18:30': '2004877470484'
-      },
-      '2027-02-17': {
-        '18:30': '2004877426352'
-      },
-      '2027-02-18': {
-        '18:30': '2004877430364'
-      },
-      '2027-02-19': {
-        '16:30': '2004877437385',
-        '18:30': '2004877440394'
-      }
+      '2026-12-22': { '18:30': '2004855135680', '20:30': '2004877104389' },
+      '2026-12-23': { '16:30': '2005442283856', '18:30': '2005442286865' },
+      '2026-12-24': { '14:30': '2004855330262', '16:30': '2004877133476', '18:30': '2004877135482', '20:30': '2004877136485' },
+      '2026-12-25': { '14:30': '2004877151530', '16:30': '2004877153536', '18:30': '2004877155542', '20:30': '2004877156545' },
+      '2026-12-26': { '14:30': '2004877183626', '16:30': '2004877179614', '18:30': '2004877180617', '20:30': '2004877182623' },
+      '2026-12-27': { '14:30': '2004877195662', '16:30': '2004877198671', '18:30': '2004877201680' },
+      '2026-12-28': { '16:30': '2004855274094', '18:30': '2004877525649' },
+      '2026-12-29': { '16:30': '2004877549721', '18:30': '2004877550724' },
+      '2026-12-30': { '16:30': '2004879141482', '18:30': '2004879142485' },
+      '2026-12-31': { '14:30': '2004877220737', '16:30': '2004877221740', '18:30': '2004877223746', '20:30': '2004877224749' },
+      '2027-01-01': { '14:30': '2004877225752', '16:30': '2004877226755', '18:30': '2004877227758' },
+      '2027-01-02': { '18:30': '2004879157530' },
+      '2027-01-03': { '14:30': '2004879178593', '18:30': '2004879174581' },
+      '2027-01-05': { '18:30': '2004877132473' },
+      '2027-01-06': { '18:30': '2004877147518' },
+      '2027-01-07': { '16:30': '2004877171590', '18:30': '2004877154539' },
+      '2027-01-08': { '14:30': '2004879186617', '16:30': '2004879188623' },
+      '2027-01-09': { '14:30': '2004879200659', '18:30': '2004879201662' },
+      '2027-01-10': { '14:30': '2004879217710', '18:30': '2004879220719' },
+      '2027-01-12': { '16:30': '2004877187638', '18:30': '2004877181620' },
+      '2027-01-13': { '16:30': '2004877193656', '18:30': '2004877199674' },
+      '2027-01-14': { '16:30': '2004877216725', '18:30': '2004877215722' },
+      '2027-01-17': { '18:30': '2004879225734' },
+      '2027-02-02': { '18:30': '2004877419331' },
+      '2027-02-03': { '18:30': '2004877421337' },
+      '2027-02-04': { '16:30': '2004877423343', '18:30': '2004877425349' },
+      '2027-02-05': { '14:30': '2004879483505', '16:30': '2004879485511', '18:30': '2004879486514' },
+      '2027-02-06': { '14:30': '2004877429361', '16:30': '2004877431367', '18:30': '2004877433373' },
+      '2027-02-07': { '14:30': '2004877434376', '16:30': '2004877443403', '18:30': '2004877438388' },
+      '2027-02-08': { '14:30': '2004877463463', '16:30': '2004877465469', '18:30': '2004877467475' },
+      '2027-02-09': { '14:30': '2004877468478', '16:30': '2004877469481', '18:30': '2004877470484' },
+      '2027-02-10': { '14:30': '2004879524628', '16:30': '2004879526634', '18:30': '2004879528640' },
+      '2027-02-11': { '14:30': '2004879557727', '16:30': '2004879560736', '18:30': '2004879562742' },
+      '2027-02-12': { '14:30': '2004879649000', '16:30': '2004879650003' },
+      '2027-02-13': { '14:30': '2004879688117', '16:30': '2004879690123', '18:30': '2004879692129' },
+      '2027-02-14': { '14:30': '2004879716201', '16:30': '2004879815498', '18:30': '2004879816501' },
+      '2027-02-17': { '18:30': '2004877426352' },
+      '2027-02-18': { '18:30': '2004877430364' },
+      '2027-02-19': { '16:30': '2004877437385', '18:30': '2004877440394' },
+      '2027-02-20': { '14:30': '2004879829540', '16:30': '2004879830543', '18:30': '2004879834555' },
+      '2027-02-21': { '14:30': '2004879874675', '16:30': '2004879876681', '18:30': '2004879877684' }
     };
 
     var offPeakDates = [
       '2026-12-22',
-      '2027-01-05', '2027-01-06', '2027-01-07',
-      '2027-01-12', '2027-01-13', '2027-01-14',
-      '2027-02-02', '2027-02-03', '2027-02-04',
-      '2027-02-17', '2027-02-18', '2027-02-19'
+      '2026-12-23',
+      '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08',
+      '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14',
+      '2027-01-18', '2027-01-19', '2027-01-20', '2027-01-21', '2027-01-22',
+      '2027-01-25', '2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29',
+      '2027-02-01', '2027-02-02', '2027-02-03', '2027-02-04',
+      '2027-02-15', '2027-02-16', '2027-02-17', '2027-02-18', '2027-02-19'
     ];
 
     var peakDates = [
@@ -277,10 +220,16 @@ document.addEventListener('DOMContentLoaded', function() {
       '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'
     ];
 
-    var standardDates = [];
-    var closedDates = [];
+    var standardDates = [
+      '2026-12-28', '2026-12-29', '2026-12-30',
+      '2027-01-02', '2027-01-03',
+      '2027-01-09', '2027-01-10', '2027-01-17',
+      '2027-01-23', '2027-01-24', '2027-01-30', '2027-01-31',
+      '2027-02-05', '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13', '2027-02-14',
+      '2027-02-20', '2027-02-21'
+    ];
+    var closedDates = ['2027-01-15', '2027-01-16'];
 
-    // Function to get pricing type for styling
     function getPricingType(dateStr) {
       if (offPeakDates.includes(dateStr)) return 'off-peak';
       if (peakDates.includes(dateStr)) return 'peak';
@@ -289,7 +238,6 @@ document.addEventListener('DOMContentLoaded', function() {
       return 'unavailable';
     }
 
-    // Function to generate show events for all available dates
     function generateShowEvents() {
       var showEvents = [];
       var showTimes = [
@@ -299,12 +247,7 @@ document.addEventListener('DOMContentLoaded', function() {
         { time: '20:30', display: '8:30 PM' }
       ];
 
-      // Get all available dates (excluding closed dates)
-      var allAvailableDates = [
-        ...offPeakDates,
-        ...peakDates,
-        ...standardDates
-      ];
+      var allAvailableDates = [...offPeakDates, ...peakDates, ...standardDates];
 
       allAvailableDates.forEach(function(dateStr) {
         if (eventMapping[dateStr]) {
@@ -312,10 +255,9 @@ document.addEventListener('DOMContentLoaded', function() {
             var eventId = eventMapping[dateStr][showTime.time];
             if (eventId) {
               var startDateTime = dateStr + 'T' + showTime.time + ':00';
-              var endTime = parseInt(showTime.time.split(':')[0]) + 1; // Add 1 hour
+              var endTime = parseInt(showTime.time.split(':')[0]) + 1;
               var endTimeStr = (endTime < 10 ? '0' : '') + endTime + ':' + showTime.time.split(':')[1];
               var endDateTime = dateStr + 'T' + endTimeStr + ':00';
-
               var pricingType = getPricingType(dateStr);
 
               showEvents.push({
@@ -340,13 +282,13 @@ document.addEventListener('DOMContentLoaded', function() {
       return showEvents;
     }
 
-    // Add generated show events to myEvents
     var showEvents = generateShowEvents();
     myEvents = myEvents.concat(showEvents);
 
-    var currentViewDate = new Date('2025-12-01');
+    var currentViewDate = new Date('2026-12-01');
 
-    // Create separate static widgets for each event
+    // --- Local (non-embedded / standalone) Eventbrite widget support ---
+    // Only used as a fallback when this page is NOT inside an iframe.
     var widgetsInitialized = false;
     var createdButtons = {};
 
@@ -355,29 +297,22 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
-      console.log('Creating static widgets for all events...');
+      console.log('Creating static widgets for all events (standalone mode)...');
 
-      // Create a hidden container for all buttons
       var buttonContainer = document.createElement('div');
       buttonContainer.id = 'eventbrite-buttons-container';
       buttonContainer.style.display = 'none';
       document.body.appendChild(buttonContainer);
 
-      // Create a button and widget for each unique event ID
       var processedEventIds = new Set();
       Object.keys(eventMapping).forEach(function(dateStr) {
         var eventData = eventMapping[dateStr];
         Object.keys(eventData).forEach(function(timeKey) {
           var eventId = eventData[timeKey];
-
-          if (processedEventIds.has(eventId)) {
-            return; // Skip if already processed
-          }
+          if (processedEventIds.has(eventId)) return;
           processedEventIds.add(eventId);
 
           var buttonId = 'eventbrite-widget-modal-trigger-' + eventId;
-
-          // Create button
           var button = document.createElement('button');
           button.id = buttonId;
           button.type = 'button';
@@ -385,7 +320,6 @@ document.addEventListener('DOMContentLoaded', function() {
           button.style.display = 'none';
           buttonContainer.appendChild(button);
 
-          // Create widget
           try {
             window.EBWidgets.createWidget({
               widgetType: 'checkout',
@@ -396,10 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.log('Order complete for event:', eventId);
               }
             });
-
             createdButtons[eventId] = button;
-            console.log('Created widget for event:', eventId);
-
           } catch (error) {
             console.error('Error creating widget for event:', eventId, error);
           }
@@ -407,16 +338,78 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       widgetsInitialized = true;
-      console.log('All static widgets created successfully');
+      console.log('All static widgets created successfully (standalone mode)');
     }
 
+    function loadEventbriteScript() {
+      if (!window.EBWidgets && !document.querySelector('script[src*="eb_widgets.js"]')) {
+        var script = document.createElement('script');
+        script.src = 'https://www.eventbrite.hk/static/widgets/eb_widgets.js';
+        script.onload = function() {
+          console.log('Eventbrite script loaded successfully (standalone mode)');
+          setTimeout(createStaticWidgetsOnce, 100);
+        };
+        script.onerror = function() {
+          console.error('Failed to load Eventbrite script');
+        };
+        document.head.appendChild(script);
+      } else if (window.EBWidgets) {
+        setTimeout(createStaticWidgetsOnce, 100);
+      }
+    }
+
+    function openEventbriteLocally(eventId) {
+      var button = createdButtons[eventId];
+      if (!button) {
+        console.error('No local button found for event:', eventId);
+        return;
+      }
+
+      // 🔧 Apply scroll-lock at ALL breakpoints, not just mobile.
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      var scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+
+      function restoreScroll() {
+        window.scrollTo(scrollX, scrollY);
+      }
+
+      function guardScrollForAWhile(durationMs) {
+        var start = performance.now();
+        function tick() {
+          restoreScroll();
+          if (performance.now() - start < durationMs) {
+            requestAnimationFrame(tick);
+          }
+        }
+        tick();
+      }
+
+      function onHashOrPopState() {
+        restoreScroll();
+      }
+      window.addEventListener('hashchange', onHashOrPopState);
+      window.addEventListener('popstate', onHashOrPopState);
+
+      restoreScroll();
+      button.click();
+      restoreScroll();
+      guardScrollForAWhile(1500);
+
+      setTimeout(function() {
+        window.removeEventListener('hashchange', onHashOrPopState);
+        window.removeEventListener('popstate', onHashOrPopState);
+      }, 2000);
+    }
+    // --- End standalone fallback support ---
+
+    // 🔧 CHANGED: resolves eventId, then either asks the parent page to open
+    // checkout (when embedded) or opens it locally (standalone fallback).
     function openEventbriteForDate(dateStr, showTime) {
       var eventData = eventMapping[dateStr];
       var eventId = null;
 
       if (eventData) {
         if (showTime) {
-          // Convert display time back to 24hr format
           var timeKey = showTime.replace(' PM', '').replace(' AM', '');
           if (showTime.includes('PM') && !timeKey.startsWith('12')) {
             var hour = parseInt(timeKey.split(':')[0]) + 12;
@@ -429,7 +422,6 @@ document.addEventListener('DOMContentLoaded', function() {
           eventId = eventData[timeKey];
           console.log('Looking for time key:', timeKey, 'Found eventId:', eventId);
         } else {
-          // If no specific time, use the first available event
           eventId = Object.values(eventData)[0];
           console.log('No specific time, using first event:', eventId);
         }
@@ -440,46 +432,21 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
-      var button = createdButtons[eventId];
-      if (!button) {
-        console.error('No button found for event:', eventId);
+      // 🔧 CHANGED: if embedded in an iframe, hand off to the parent page so
+      // the Eventbrite modal renders full-page instead of being clipped.
+      if (isEmbedded) {
+        console.log('Embedded mode: requesting parent to open checkout for event:', eventId);
+        window.parent.postMessage({
+          type: 'calendar:open-checkout',
+          eventId: eventId,
+          dateStr: dateStr,
+          showTime: showTime
+        }, '*');
         return;
       }
 
-      var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      var scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-
-      console.log('Triggering widget for date:', dateStr, 'Event ID:', eventId);
-
-      button.click();
-
-      if (window.innerWidth <= 768) {
-        setTimeout(function() {
-          window.scrollTo(scrollLeft, scrollPosition);
-        }, 150);
-
-        setTimeout(function() {
-          window.scrollTo(scrollLeft, scrollPosition);
-        }, 500);
-      }
-    }
-
-    function loadEventbriteScript() {
-      if (!window.EBWidgets && !document.querySelector('script[src*="eb_widgets.js"]')) {
-        var script = document.createElement('script');
-        script.src = 'https://www.eventbrite.hk/static/widgets/eb_widgets.js';
-        script.onload = function() {
-          console.log('Eventbrite script loaded successfully');
-          setTimeout(createStaticWidgetsOnce, 100);
-        };
-        script.onerror = function() {
-          console.error('Failed to load Eventbrite script');
-        };
-        document.head.appendChild(script);
-        console.log('Loading Eventbrite script...');
-      } else if (window.EBWidgets) {
-        setTimeout(createStaticWidgetsOnce, 100);
-      }
+      // Standalone mode: open locally.
+      openEventbriteLocally(eventId);
     }
 
     function getMainMonthFromView(viewStart, viewEnd) {
@@ -488,17 +455,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function isDateSelectable(date, viewDate) {
-      // If viewDate is null (week/day view), all dates are selectable
       if (!viewDate || !calendar) {
         return true;
       }
-
-      // For month view, only show events from the current month
       if (calendar.view.type === 'dayGridMonth') {
         return date.getMonth() === viewDate.getMonth() && date.getFullYear() === viewDate.getFullYear();
       }
-
-      // For week/day views, all dates are selectable
       return true;
     }
 
@@ -508,7 +470,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
       info.el.classList.remove('off-peak', 'peak', 'standard', 'closed', 'disabled-date');
 
-      // For week/day views, don't add disabled-date class
       if (!isSelectable && calendar && calendar.view.type === 'dayGridMonth') {
         info.el.classList.add('disabled-date');
         return;
@@ -524,36 +485,29 @@ document.addEventListener('DOMContentLoaded', function() {
         info.el.classList.add('closed');
       }
 
-      // Add visual feedback for clickable dates
       if (eventMapping[dateStr]) {
         info.el.style.cursor = 'pointer';
         info.el.setAttribute('title', 'Click to purchase tickets');
       }
     }
 
-    // Enhanced function to apply classes to day headers only
     function applyAllDateClassesAllViews() {
       setTimeout(function() {
-        // Month view (existing)
         document.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function(dayEl) {
           var dateStr = dayEl.getAttribute('data-date');
           if (dateStr) {
             applyColorToElement(dayEl, dateStr);
           }
         });
-
-        // Week and Day views - apply colors only to headers
         applyHeaderStyling();
       }, 50);
     }
 
-    // New function to apply styling only to day headers
     function applyHeaderStyling() {
       setTimeout(function() {
         document.querySelectorAll('.fc-col-header-cell').forEach(function(headerCell) {
           var dateAttr = headerCell.getAttribute('data-date');
           if (!dateAttr) {
-            // Try to find date from associated column
             var dayCol = headerCell.closest('.fc-daygrid-day, .fc-timegrid-col');
             if (dayCol) {
               dateAttr = dayCol.getAttribute('data-date');
@@ -564,7 +518,6 @@ document.addEventListener('DOMContentLoaded', function() {
             var date = new Date(dateAttr);
             var isSelectable = isDateSelectable(date, currentViewDate);
 
-            // Remove existing classes
             headerCell.classList.remove('off-peak', 'peak', 'standard', 'closed', 'disabled-date');
 
             if (!isSelectable) {
@@ -584,18 +537,14 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         });
 
-        // For day view - style header and time slots
         if (calendar && calendar.view && calendar.view.type === 'timeGridDay') {
-          // Get the actual displayed date from the timegrid column or header
           var currentDate = null;
 
-          // Try to get date from timegrid column first
           var timegridCol = document.querySelector('.fc-timegrid-col[data-date]');
           if (timegridCol) {
             currentDate = timegridCol.getAttribute('data-date');
           }
 
-          // Fallback: try to get from header
           if (!currentDate) {
             var headerCell = document.querySelector('.fc-col-header-cell[data-date]');
             if (headerCell) {
@@ -603,31 +552,20 @@ document.addEventListener('DOMContentLoaded', function() {
             }
           }
 
-          // Final fallback: use calendar's view date but add a day to correct timezone issue
           if (!currentDate) {
             var viewDate = new Date(calendar.view.currentStart);
-            viewDate.setDate(viewDate.getDate() + 1); // Add one day to correct the offset
+            viewDate.setDate(viewDate.getDate() + 1);
             currentDate = viewDate.toISOString().split('T')[0];
           }
 
-          console.log('Day view current date:', currentDate); // Debug line
-
-          // Style the header to be white with black text
           document.querySelectorAll('.fc-col-header-cell').forEach(function(headerCell) {
             headerCell.classList.add('day-view-header');
             headerCell.classList.remove('off-peak', 'peak', 'standard', 'closed', 'disabled-date');
           });
 
-          // Style the time slots based on the day's pricing
           var date = new Date(currentDate);
           var isSelectable = isDateSelectable(date, currentViewDate);
           var dayClass = '';
-
-          console.log('Checking date:', currentDate, 'in arrays:');
-          console.log('Off-peak includes:', offPeakDates.includes(currentDate));
-          console.log('Peak includes:', peakDates.includes(currentDate));
-          console.log('Standard includes:', standardDates.includes(currentDate));
-          console.log('Closed includes:', closedDates.includes(currentDate));
 
           if (!isSelectable) {
             dayClass = 'disabled-day';
@@ -641,9 +579,6 @@ document.addEventListener('DOMContentLoaded', function() {
             dayClass = 'closed-day';
           }
 
-          console.log('Applied day class:', dayClass); // Debug line
-
-          // Apply the class to all time slots
           document.querySelectorAll('.fc-timegrid-slot.fc-timegrid-slot-lane').forEach(function(slot) {
             slot.classList.remove('off-peak-day', 'peak-day', 'standard-day', 'closed-day', 'disabled-day');
             if (dayClass) {
@@ -651,7 +586,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
           });
         } else {
-          // Remove day view classes when not in day view
           document.querySelectorAll('.fc-col-header-cell').forEach(function(headerCell) {
             headerCell.classList.remove('day-view-header');
           });
@@ -662,14 +596,12 @@ document.addEventListener('DOMContentLoaded', function() {
       }, 100);
     }
 
-    // Helper function to apply color classes to any element (for month view)
     function applyColorToElement(element, dateStr) {
       var date = new Date(dateStr);
       var isSelectable = isDateSelectable(date, currentViewDate);
 
       element.classList.remove('off-peak', 'peak', 'standard', 'closed', 'disabled-date');
 
-      // For week/day views, don't add disabled-date class
       if (!isSelectable && calendar && calendar.view.type === 'dayGridMonth') {
         element.classList.add('disabled-date');
         return;
@@ -685,43 +617,30 @@ document.addEventListener('DOMContentLoaded', function() {
         element.classList.add('closed');
       }
 
-      // Add visual feedback for clickable dates
       if (eventMapping[dateStr]) {
         element.style.cursor = 'pointer';
         element.setAttribute('title', 'Click to purchase tickets');
       }
     }
 
-    // Helper function to get current view date for day view
-    function getCurrentViewDate() {
-      if (calendar && calendar.view && calendar.view.currentStart) {
-        return calendar.view.currentStart.toISOString().split('T')[0];
-      }
-      return null;
-    }
-
-    // Enhanced function to remove day character
     function removeDayCharacter() {
       setTimeout(function() {
         const dayNumbers = document.querySelectorAll('.fc-daygrid-day-number');
         dayNumbers.forEach(function(element) {
           if (element.textContent) {
-            // Remove various day suffixes for different locales
             element.textContent = element.textContent
-              .replace('日', '')     // Japanese/Chinese
-              .replace('號', '')     // Traditional Chinese alternative
-              .replace('号', '')     // Simplified Chinese alternative
+              .replace('日', '')
+              .replace('號', '')
+              .replace('号', '')
               .trim();
           }
         });
       }, 50);
     }
 
-    // Debounced versions for better performance
     const debouncedApplyClasses = debounce(applyAllDateClassesAllViews, 100);
     const debouncedRemoveDayChar = debounce(removeDayCharacter, 100);
 
-    // Initialize FullCalendar with enhanced configuration
     try {
       calendarLocale = detectLocale();
       var calendar = new FullCalendar.Calendar(calendarEl, {
@@ -732,31 +651,22 @@ document.addEventListener('DOMContentLoaded', function() {
         titleFormat: { year: 'numeric', month: 'long' },
         initialView: 'dayGridMonth',
         height: 'auto',
-        firstDay: 1, // Start week on Monday
-        allDaySlot: false,           // Remove all-day row
-        slotMinTime: '14:30:00',     // Start at 2:30 PM
-        slotMaxTime: '21:30:00',     // End at 11:00 PM
-        slotDuration: '00:30:00',    // 30-minute intervals
-        eventMinHeight: 25,          // Minimum height for events
-        eventShortHeight: 20,        // Height for short events
+        firstDay: 1,
+        allDaySlot: false,
+        slotMinTime: '14:30:00',
+        slotMaxTime: '21:30:00',
+        slotDuration: '00:30:00',
+        eventMinHeight: 25,
+        eventShortHeight: 20,
 
-        // Add view-specific header formats
         views: {
           timeGridWeek: {
             dayHeaderFormat: { weekday: 'short', month: 'short', day: 'numeric' },
-            slotLabelFormat: {
-              hour: 'numeric',
-              minute: '2-digit',
-              meridiem: 'short'
-            }
+            slotLabelFormat: { hour: 'numeric', minute: '2-digit', meridiem: 'short' }
           },
           timeGridDay: {
             dayHeaderFormat: { weekday: 'long', month: 'long', day: 'numeric' },
-            slotLabelFormat: {
-              hour: 'numeric',
-              minute: '2-digit',
-              meridiem: 'short'
-            }
+            slotLabelFormat: { hour: 'numeric', minute: '2-digit', meridiem: 'short' }
           }
         },
 
@@ -775,29 +685,25 @@ document.addEventListener('DOMContentLoaded', function() {
         fixedWeekCount: false,
         showNonCurrentDates: false,
 
-        // Custom day cell content to remove day characters
         dayCellContent: function(info) {
           return { html: info.dayNumberText.replace(/[日號号]/g, '') };
         },
 
-        // Enhanced event display for different views
         eventContent: function(info) {
           if (info.event.classNames.includes('circus-show')) {
             var showTime = info.event.extendedProps.showTime;
             var view = info.view.type;
 
             if (view === 'dayGridMonth') {
-              // Extract just the time from the showTime (e.g., "2:30 PM" becomes "2:30")
               var timeOnly = showTime.replace(' PM', '').replace(' AM', '');
               return { html: '<div style="font-size: 12px; color: black; line-height: 1; padding: 1px;">' + timeOnly + '</div>' };
             } else {
               return { html: '<div style="font-size: 11px; font-weight: bold; color: black;">' + showTime + '</div>' };
             }
           }
-          return true; // Use default rendering for other events
+          return true;
         },
 
-        // Enhanced event click handling
         eventClick: function(info) {
           if (info.jsEvent) {
             info.jsEvent.preventDefault();
@@ -807,27 +713,22 @@ document.addEventListener('DOMContentLoaded', function() {
           var event = info.event;
           var eventId = event.extendedProps.eventId;
           var dateStr = event.extendedProps.dateStr;
-          var showTime = event.extendedProps.showTime; // Get the specific show time
+          var showTime = event.extendedProps.showTime;
 
           if (eventId && dateStr && showTime) {
             console.log('Event clicked:', dateStr, 'Time:', showTime, 'Opening Eventbrite...');
-            openEventbriteForDate(dateStr, showTime); // Pass the specific show time
+            openEventbriteForDate(dateStr, showTime);
             return false;
           } else {
             console.log('Missing event data - eventId:', eventId, 'dateStr:', dateStr, 'showTime:', showTime);
           }
         },
         datesSet: function(info) {
-          console.log('Current view changed to:', info.start, 'to', info.end);
-          console.log('View type:', calendar.view.type);
-
           if (calendar.view.type === 'dayGridMonth') {
-            // For month view, use the main month logic
             var mainMonth = getMainMonthFromView(info.start, info.end);
             currentViewDate = new Date(mainMonth.getFullYear(), mainMonth.getMonth(), 1);
           } else {
-            // For week/day views, don't restrict by month - show all events in the range
-            currentViewDate = null; // This will disable month filtering
+            currentViewDate = null;
           }
 
           debouncedApplyClasses();
@@ -838,24 +739,26 @@ document.addEventListener('DOMContentLoaded', function() {
           applyClassToDate(info);
         },
 
-        // Modified event rendering - all events white with black text
         eventDidMount: function(info) {
           if (info.event.classNames.includes('circus-show')) {
-            // Apply white background with black text for all events
             info.el.style.backgroundColor = 'white';
             info.el.style.borderColor = '#ddd';
             info.el.style.color = 'black';
             info.el.style.cursor = 'pointer';
             info.el.setAttribute('title', 'Click to purchase tickets');
-            // Always show events regardless of month
             info.el.style.display = 'block';
           }
         }
       });
 
-      // Start initialization
       calendarInstance = calendar;
-      loadEventbriteScript();
+
+      // 🔧 CHANGED: only load the Eventbrite widget script locally when
+      // NOT embedded — when embedded, the parent page owns Eventbrite.
+      if (!isEmbedded) {
+        loadEventbriteScript();
+      }
+
       calendar.render();
       applyLocale(calendarLocale);
       translateViewButtons();
@@ -870,6 +773,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Start waiting for FullCalendar
   waitForFullCalendar();
 });

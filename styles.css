@@ -30,22 +30,22 @@ textarea,
 /* Target the actual time slot elements */
 .fc-timeGridDay-view .fc-timegrid-slot.off-peak-day,
 .fc-timeGridDay-view .fc-timegrid-slot-lane.off-peak-day {
-  background-color: #66D9FF !important;
+  background-color: #07EBED !important;
 }
 
 .fc-timeGridDay-view .fc-timegrid-slot.peak-day,
 .fc-timeGridDay-view .fc-timegrid-slot-lane.peak-day {
-  background-color: #FF8800 !important;
+  background-color: #FE01B3 !important;
 }
 
 .fc-timeGridDay-view .fc-timegrid-slot.standard-day,
 .fc-timeGridDay-view .fc-timegrid-slot-lane.standard-day {
-  background-color: #BF2C24 !important;
+  background-color: #FFFF05 !important;
 }
 
 .fc-timeGridDay-view .fc-timegrid-slot.closed-day,
 .fc-timeGridDay-view .fc-timegrid-slot-lane.closed-day {
-  background-color: #001069 !important;
+  background-color: #1C2031 !important;
 }
 
 .fc-timegrid-body {
@@ -71,22 +71,22 @@ textarea,
 
 /* Apply colors only to day headers */
 .fc-col-header-cell.off-peak {
-  background-color: #66D9FF !important;
-  color: white !important;
+  background-color: #07EBED !important;
+  color: #0E186F !important;
 }
 
 .fc-col-header-cell.peak {
-  background-color: #FF8800 !important;
+  background-color: #FE01B3 !important;
   color: white !important;
 }
 
 .fc-col-header-cell.standard {
-  background-color: #BF2C24 !important;
-  color: white !important;
+  background-color: #FFFF05 !important;
+  color: #0E186F !important;
 }
 
 .fc-col-header-cell.closed {
-  background-color: #001069 !important;
+  background-color: #1C2031 !important;
   color: white !important;
 }
 
@@ -101,6 +101,11 @@ textarea,
 .fc-col-header-cell.standard a,
 .fc-col-header-cell.closed a {
   color: white !important;
+}
+
+.fc-col-header-cell.off-peak a,
+.fc-col-header-cell.standard a {
+  color: #0E186F !important;
 }
 
 /* Style all events to be white with black text */
@@ -207,22 +212,22 @@ textarea,
 
 /* Color coding styles for MONTH VIEW ONLY */
 .fc-daygrid-day.off-peak:not(.fc-day-disabled) {
-  background-color: #66D9FF !important;
-  color: white !important;
+  background-color: #07EBED !important;
+  color: #0E186F !important;
 }
 
 .fc-daygrid-day.peak:not(.fc-day-disabled) {
-  background-color: #FF8800 !important;
+  background-color: #FE01B3 !important;
   color: white !important;
 }
 
 .fc-daygrid-day.standard:not(.fc-day-disabled) {
-  background-color: #BF2C24 !important;
-  color: white !important;
+  background-color: #FFFF05 !important;
+  color: #0E186F !important;
 }
 
 .fc-daygrid-day.closed:not(.fc-day-disabled) {
-  background-color: #001069 !important;
+  background-color: #1C2031 !important;
   color: white !important;
 }
 
@@ -271,6 +276,26 @@ textarea,
   font-weight: bold !important;
 }
 
+@media (max-width: 768px) {
+  .fc-toolbar-title {
+    font-size: 0.9em !important;
+    margin-left: 8px !important;
+  }
+
+  .fc-prev-button,
+  .fc-next-button {
+    width: 32px !important;
+    height: 32px !important;
+    background-size: 13px 13px !important;
+  }
+
+  .fc-dayGridMonth-button,
+  .fc-timeGridWeek-button,
+  .fc-timeGridDay-button {
+    font-size: 0.7em !important;
+  }
+}
+
 /* Today highlight (only if not disabled) */
 .fc-day-today:not(.fc-day-disabled) {
   background-color: rgba(255, 255, 0, 0.15) !important;
@@ -278,19 +303,19 @@ textarea,
 
 /* Hover effects for colored dates (only for enabled dates) */
 .fc-daygrid-day.off-peak:not(.fc-day-disabled):hover {
-  background-color: #4DC3F0 !important;
+  background-color: #05C4C6 !important;
 }
 
 .fc-daygrid-day.peak:not(.fc-day-disabled):hover {
-  background-color: #E07700 !important;
+  background-color: #D4019A !important;
 }
 
 .fc-daygrid-day.standard:not(.fc-day-disabled):hover {
-  background-color: #A02420 !important;
+  background-color: #E0E000 !important;
 }
 
 .fc-daygrid-day.closed:not(.fc-day-disabled):hover {
-  background-color: #000856 !important;
+  background-color: #0F121D !important;
 }
 
 /* Force calendar to show exactly 5 rows */
@@ -473,19 +498,19 @@ textarea,
 
 /* Remove hover effects for colored dates in month view - override existing hover rules */
 .fc-dayGridMonth-view .fc-daygrid-day.off-peak:not(.fc-day-disabled):hover {
-  background-color: #66D9FF !important;
+  background-color: #05C4C6 !important;
 }
 
 .fc-dayGridMonth-view .fc-daygrid-day.peak:not(.fc-day-disabled):hover {
-  background-color: #FF8800 !important;
+  background-color: #D4019A !important;
 }
 
 .fc-dayGridMonth-view .fc-daygrid-day.standard:not(.fc-day-disabled):hover {
-  background-color: #BF2C24 !important;
+  background-color: #E0E000 !important;
 }
 
 .fc-dayGridMonth-view .fc-daygrid-day.closed:not(.fc-day-disabled):hover {
-  background-color: #001069 !important;
+  background-color: #0F121D !important;
 }
 
 /* Remove pointer cursor if you don't want it to look clickable */
